@@ -169,8 +169,9 @@ bool check_compatibility(const User& u1, const User& u2) {
 ///    Implement this according to the README instructions.
 
 float bonus(const User& u1, const User& u2) {
-    // TODO
-    return 0.0f;
+    const float energy_similarity = 1.0f - abs(u1.typical_energy - u2.typical_energy);
+    const float energy_score = energy_similarity * 0.30f;
+    return energy_score;
 }
 
 /// ================================

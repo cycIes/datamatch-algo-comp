@@ -37,5 +37,7 @@ struct User {
 
     int seriousness = 0; // 0..3 scale
 
+    float typical_energy = 0.0f; // added for bonus; on 0..1 scale from low to high
+
     std::vector<int> answers;
 };
