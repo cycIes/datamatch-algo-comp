@@ -111,8 +111,58 @@ bool is_cheating(const User& u1, const User& u2, std::size_t nquestions,
 ///     criteria specified in the README.
 
 bool check_compatibility(const User& u1, const User& u2) {
-    // TODO
-    return false;
+    // Prevent users from matching with themselves
+    if (u1.id == u2.id) {
+        return false;
+    }
+
+    // Match mutual crushes no matter what
+    if (u1.crush == u2.id && u2.crush == u1.id) {
+        return true;
+    }
+
+    // Prevent cross-school matching
+    if (u1.college != u2.college) {
+        return false;
+    }
+
+    // Prevent matching if goals are incompatible
+    if (get_match_type(u1, u2) == MatchType::NEITHER) {
+        return false;
+    }
+
+    // Prevent matching across large year gaps
+    if (abs(u1.year - u2.year) > YEAR_DIFF_MAX) {
+        return false;
+    }
+
+    // Prevent matching if users don't fit within the others' age preferences
+    if (u1.min_compatible_age.has_value() && u2.age < u1.min_compatible_age) {
+        return false;
+    }
+    if (u1.max_compatible_age.has_value() && u2.age > u1.max_compatible_age) {
+        return false;
+    }
+    if (u2.min_compatible_age.has_value() && u1.age < u2.min_compatible_age) {
+        return false;
+    }
+    if (u2.max_compatible_age.has_value() && u1.age > u2.max_compatible_age) {
+        return false;
+    }
+
+    // Prevent matching if a user doesn't want to date within their house and the houses match
+    if ((u1.no_house_matches || u2.no_house_matches) && u1.house == u2.house) {
+        return false;
+    }
+
+    // Prevent matching if one user is in the other's blocked houses
+    const auto it1 = find(u1.blocked_houses.begin(), u1.blocked_houses.end(), u2.house);
+    const auto it2 = find(u2.blocked_houses.begin(), u2.blocked_houses.end(), u1.house);
+    if (it1 != u1.blocked_houses.end() || it2 != u2.blocked_houses.end()) {
+        return false;
+    }
+
+    return true;
 }
 
 /// bonus(u1, u2):
