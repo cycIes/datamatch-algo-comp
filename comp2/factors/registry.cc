@@ -10,6 +10,7 @@ const std::vector<ProfileFactor>& profile_factors() {
         {"bio",         bio_factor},
         {"prompts",     prompts_factor},
         // TODO: add a line for your factor (factors/my_factor.cc)
+        {"seriousness", my_factor},
     };
     return factors;
 }
